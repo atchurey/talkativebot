@@ -19,7 +19,7 @@
     <mirrors>
         <mirror>
             <id>nexus.atchurey</id>
-            <url>http://nexus:8081/repository/maven-public/</url>
+            <url>${env.NEXUS_MIRROR_URL}</url>
             <mirrorOf>external:*</mirrorOf>
         </mirror>
     </mirrors>
