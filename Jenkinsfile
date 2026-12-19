@@ -69,7 +69,6 @@ pipeline {
                     sh '''
                         set -e
                         ./mvnw -B -s .jenkins/settings.xml \
-                            -pl "${MAVEN_PUBLISH_MODULES}" -am \
                             clean verify
                     '''
                 }
@@ -122,13 +121,15 @@ pipeline {
                         export GITHUB_GIT_HTTP_ORIGIN="$AUTHENTICATED_GITHUB_URL"
                         export MAVEN_GPG_PASSPHRASE="${GPG_PASSPHRASE}"
 
+                        # Prepare the tag with every module, including the docs and nested examples.
                         ./mvnw -B -s .jenkins/settings.xml \
-                            -pl "${MAVEN_PUBLISH_MODULES}" -am \
-                            -Dgpg.keyname="${GPG_KEY_ID}" \
-                            -Darguments="-DskipTests=false -Dgpg.keyname=${GPG_KEY_ID} -pl ${MAVEN_PUBLISH_MODULES} -am" \
-                            -DlocalCheckout=true \
                             -DscmCommentPrefix="[skip ci]" \
-                            release:clean release:prepare release:perform
+                            release:clean release:prepare
+
+                        # Only the deploy build from the tag should restrict the reactor.
+                        ./mvnw -B -s .jenkins/settings.xml \
+                            -Darguments="-DskipTests=false -Dgpg.keyname=${GPG_KEY_ID} -pl ${MAVEN_PUBLISH_MODULES} -am" \
+                            release:perform
                     '''
                 }
             }
