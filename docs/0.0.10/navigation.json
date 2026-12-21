@@ -1,0 +1,47 @@
+[
+  {
+    "label": "Getting started",
+    "items": [
+      { "slug": "introduction", "label": "Introduction" },
+      { "slug": "installation", "label": "Installation" },
+      { "slug": "first-conversation", "label": "Your first conversation" }
+    ]
+  },
+  {
+    "label": "User guide",
+    "items": [
+      { "slug": "guide/asking-questions", "label": "Asking questions" },
+      { "slug": "guide/handling-answers", "label": "Handling answers" },
+      { "slug": "guide/remembering-choices", "label": "Remembering user choices" },
+      { "slug": "guide/conversation-flow", "label": "Controlling conversation flow" },
+      { "slug": "guide/automatic-start", "label": "Starting conversations automatically" },
+      { "slug": "guide/messaging-channels", "label": "Connecting messaging channels" },
+      { "slug": "guide/saving-conversations", "label": "Saving and resuming conversations" },
+      { "slug": "guide/multiple-conversations", "label": "Managing multiple conversations" },
+      { "slug": "guide/application-services", "label": "Using application services" }
+    ]
+  },
+  {
+    "label": "Examples",
+    "items": [
+      { "slug": "examples/console-checkout", "label": "Console checkout" },
+      { "slug": "examples/distributed-joke-bot", "label": "Distributed joke bot" },
+      { "slug": "examples/leave-approval", "label": "Leave request and approval" }
+    ]
+  },
+  {
+    "label": "Reference",
+    "items": [
+      { "slug": "reference/concepts", "label": "Core concepts" },
+      { "slug": "reference/architecture", "label": "Architecture" },
+      { "slug": "reference/message-flow", "label": "Message lifecycle" },
+      { "slug": "reference/messages", "label": "Incoming and outgoing messages" },
+      { "slug": "reference/routing", "label": "Conversation routing and scopes" },
+      { "slug": "reference/persistence", "label": "Persistence" },
+      { "slug": "reference/configuration", "label": "Spring Boot configuration" },
+      { "slug": "reference/extension-points", "label": "Extension points" },
+      { "slug": "reference/api-reference", "label": "API reference" },
+      { "slug": "reference/troubleshooting", "label": "Troubleshooting" }
+    ]
+  }
+]
