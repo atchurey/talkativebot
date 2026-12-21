@@ -121,7 +121,7 @@ pipeline {
                         export GITHUB_GIT_HTTP_ORIGIN="$AUTHENTICATED_GITHUB_URL"
                         export MAVEN_GPG_PASSPHRASE="${GPG_PASSPHRASE}"
 
-                        # Prepare the tag with every module, including the docs and nested examples.
+                        # Prepare the tag with every module, including the nested examples.
                         ./mvnw -B -s .jenkins/settings.xml \
                             -DscmCommentPrefix="[skip ci]" \
                             release:clean release:prepare
